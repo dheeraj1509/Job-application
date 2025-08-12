@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for a Role</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#121a2b; --muted:#9fb0c9; --text:#e8eefc; --accent:#5da9ff; --accent-2:#81f4d8;
+    --error:#ff6b6b; --ok:#2ecc71; --border:#1e2a44;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(1200px 600px at 10% -10%, rgba(93,169,255,.15), transparent 40%),
+                radial-gradient(900px 500px at 110% 110%, rgba(129,244,216,.12), transparent 35%),
+                var(--bg);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+    color:var(--text);
+  }
+  .wrap{
+    width: min(920px, 92vw);
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)) , var(--card);
+    border:1px solid var(--border); border-radius:16px; padding:28px; box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    backdrop-filter: blur(6px);
+  }
+  header{ display:flex; gap:16px; align-items:center; margin-bottom:16px; }
+  .logo{
+    width:44px; height:44px; border-radius:10px; background:
+      linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 8px 24px rgba(93,169,255,.35);
+  }
+  h1{margin:0; font-size:1.4rem; letter-spacing:.2px}
+  p.lead{margin:.25rem 0 1rem; color:var(--muted)}
+  form{display:grid; grid-template-columns: 1fr 1fr; gap:16px}
+  .full{grid-column: 1 / -1}
+  label{display:block; font-size:.92rem; margin-bottom:6px; color:var(--muted)}
+  input, select, textarea{
+    width:100%; padding:12px 12px; border-radius:10px; border:1px solid var(--border);
+    background:#0f1726; color:var(--text); outline:none;
+  }
+  textarea{min-height:120px; resize:vertical}
+  .hint{font-size:.8rem; color:var(--muted); margin-top:6px}
+  .pillbox{display:flex; flex-wrap:wrap; gap:8px}
+  .pillbox input{display:none}
+  .pillbox label.pill{
+    padding:8px 12px; border:1px solid var(--border); border-radius:999px; cursor:pointer; user-select:none;
+  }
+  .pillbox input:checked + label.pill{border-color:var(--accent); box-shadow: inset 0 0 0 1px var(--accent)}
+  .actions{display:flex; gap:12px; align-items:center; margin-top:8px}
+  button{
+    appearance:none; border:0; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:600;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#041225;
+    box-shadow: 0 10px 26px rgba(93,169,255,.35);
+  }
+  .ghost{background:transparent; color:var(--text); border:1px solid var(--border); box-shadow:none}
+  .status{margin-top:6px; font-size:.92rem}
+  .status.ok{color:var(--ok)} .status.err{color:var(--error)}
+  .badge{ display:inline-block; padding:6px 10px; border-radius:999px; font-size:.78rem; border:1px solid var(--border); color:var(--muted) }
+  footer{margin-top:18px; color:var(--muted); font-size:.85rem}
+  @media (max-width:720px){ form{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Apply to Join Our Team</h1>
+        <p class="lead">Tell us a bit about you. We’ll flag strong matches instantly.</p>
+      </div>
+    </header>
+
+    <div class="badge">Fast • Secure • Mobile‑friendly</div>
+
+    <form id="applyForm" novalidate>
+      <div>
+        <label for="name">Full name</label>
+        <input id="name" name="name" required placeholder="Jane Doe">
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="jane@domain.com">
+      </div>
+
+      <div>
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" placeholder="+1 555 123 4567">
+      </div>
+
+      <div>
+        <label for="location">Location</label>
+        <input id="location" name="location" placeholder="City, State / Country">
+        <div class="hint">Example: Austin, TX (USA)</div>
+      </div>
+
+      <div>
+        <label for="role">Role applying for</label>
+        <select id="role" name="role" required>
+          <option value="">Select a role…</option>
+          <option>Software Engineer</option>
+          <option>Backend Engineer</option>
+          <option>Full‑Stack Engineer</option>
+          <option>DevOps / Platform</option>
+          <option>Data Engineer</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="yearsExperience">Years of experience</label>
+        <input id="yearsExperience" name="yearsExperience" type="number" min="0" step="0.5" placeholder="3">
+      </div>
+
+      <div class="full">
+        <label>Key skills (select all that apply)</label>
+        <div class="pillbox">
+          <!-- Pills will be populated dynamically from job config -->
+        </div>
+        <div class="hint">You can also type additional skills below.</div>
+      </div>
+
+      <div class="full">
+        <label for="skills">Additional skills (comma‑separated)</label>
+        <input id="skills" name="skills" placeholder="e.g., Flask, Express, Terraform">
+      </div>
+
+      <div class="full">
+        <label for="resumeURL">Resume URL (Drive, Dropbox, etc.)</label>
+        <input id="resumeURL" name="resumeURL" type="url" placeholder="https://…">
+      </div>
+
+      <div class="full">
+        <label for="coverLetter">Cover letter / Notes</label>
+        <textarea id="coverLetter" name="coverLetter" placeholder="Brief intro, highlights, links…"></textarea>
+      </div>
+
+      <div class="full actions">
+        <button type="submit" id="submitBtn">Submit application</button>
+        <button type="reset" class="ghost">Reset</button>
+        <div id="status" class="status" aria-live="polite"></div>
+      </div>
+    </form>
+
+    <footer>
+      By submitting, you agree to our applicant privacy notice.
+    </footer>
+  </div>
+
+<script>
+  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxTGjxC3U3bwFX89u8TQYfhp1DAktMXwzXJUI1FYgzNYI2_tgXBtFpsxttLpixp-P7r/exec'; // ← paste your Apps Script web app URL
+
+  // get ?jobId=...
+  const params = new URLSearchParams(location.search);
+  const jobId = params.get('jobId');
+
+  const form = document.getElementById('applyForm');
+  const statusEl = document.getElementById('status');
+  const submitBtn = document.getElementById('submitBtn');
+
+  const pillbox = document.querySelector('.pillbox');
+  const titleEl = document.querySelector('h1');
+  const leadEl = document.querySelector('.lead');
+
+  let jobConfig = null;
+
+  async function loadJobConfig() {
+    if (!jobId) {
+      statusEl.className = 'status err';
+      statusEl.textContent = 'Missing jobId in URL.';
+      submitBtn.disabled = true;
+      return;
+    }
+    try {
+      const res = await fetch(`${WEB_APP_URL}?config=1&jobId=${encodeURIComponent(jobId)}`);
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || 'Failed to load job config');
+      jobConfig = json.config;
+
+      // Update headings
+      titleEl.textContent = `Apply — ${jobConfig.title}`;
+      leadEl.textContent = 'Tell us a bit about you. We’ll flag strong matches instantly for this role.';
+
+      // Build skill pills dynamically
+      pillbox.innerHTML = '';
+      (jobConfig.skillsPills && jobConfig.skillsPills.length ? jobConfig.skillsPills : ['Python','React','Node','AWS']).forEach((label, i) => {
+        const id = `sk${i+1}`;
+        const input = document.createElement('input');
+        input.type = 'checkbox'; input.id = id; input.value = label;
+        const lab = document.createElement('label');
+        lab.className = 'pill'; lab.setAttribute('for', id); lab.textContent = label;
+        pillbox.appendChild(input); pillbox.appendChild(lab);
+      });
+    } catch (e) {
+      statusEl.className = 'status err';
+      statusEl.textContent = 'Could not load job configuration: ' + e.message;
+      submitBtn.disabled = true;
+    }
+  }
+
+  function collectSkills() {
+    const checked = Array.from(document.querySelectorAll('.pillbox input:checked')).map(el => el.value);
+    const extra = (document.getElementById('skills').value || '').split(',')
+      .map(s => s.trim()).filter(Boolean);
+    return [...checked, ...extra].join(', ');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    statusEl.textContent = '';
+    submitBtn.disabled = true; submitBtn.textContent = 'Submitting…';
+
+    const data = {
+      jobId,
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      location: document.getElementById('location').value.trim(),
+      role: document.getElementById('role').value.trim(),
+      yearsExperience: document.getElementById('yearsExperience').value.trim(),
+      skills: collectSkills(),
+      resumeURL: document.getElementById('resumeURL').value.trim(),
+      coverLetter: document.getElementById('coverLetter').value.trim()
+    };
+
+    try {
+      const res = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (json.ok) {
+        statusEl.className = 'status ok';
+        statusEl.textContent = `Submitted! ${json.matchStatus} (score ${json.score})`;
+        form.reset();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error(json.error || 'Unknown error');
+      }
+    } catch (err) {
+      statusEl.className = 'status err';
+      statusEl.textContent = 'Submission failed: ' + err.message;
+    } finally {
+      submitBtn.disabled = false; submitBtn.textContent = 'Submit application';
+    }
+  });
+
+  loadJobConfig();
+</script>
+</body>
+</html>
